@@ -1,0 +1,133 @@
+# SPDX-License-Identifier: Apache-2.0
+# tt-model-manager container manifest (schema 5.1), minimal: Midnight-12k (kaiko.ai, ViT-g/14, a pathology tile
+# encoder) on one Tenstorrent Blackhole p150, served by its own FastAPI app (kind tt-dit-server).
+#   python -c "from tt_kernel.container_manifest import load_container_manifest as L; L('tt-model.yaml', check_sources=True)"
+schema: "5.1"
+
+repo: "1c99/midnight-p150"
+name: "midnight-p150"
+
+# A pointer, never baked into the image. MIT, not gated.
+weights:
+  repo: "kaiko-ai/midnight"
+  revision: "adc6b15679c981cce6f9b018bbad09d16eeeda9f"
+  allow_patterns: ["model.safetensors", "config.json"]
+
+kind: tt-dit-server
+arch: blackhole
+
+source:
+  tt_metal: {repo: "https://github.com/tenstorrent/tt-metal.git", ref: "18b718f8cc9c9f15ecec754e28489d1dc915dd81"}
+  # Schema minimum: the port imports nothing from tt-metal's models/.
+  code:
+    - models/common/lightweightmodule.py
+  extra_code:
+    - root: code
+      paths: [tt_midnight]
+  ubuntu: "22.04"
+  python: "3.12"
+
+runtime:
+  app: "tt_midnight.server.app:app"
+  mesh_shape_env: TT_MESH_SHAPE
+  packages:
+    - "numpy>=1.24.4,<2"
+    - huggingface_hub
+    - safetensors
+    - "transformers==5.12.1"
+    - tiffslide
+
+serve:
+  port: 20000
+  hardware: p150
+  mesh_device: P150
+  env:
+    TT_WEIGHTS_REVISION: "adc6b15679c981cce6f9b018bbad09d16eeeda9f"
+    TT_METAL_VISIBLE_DEVICES: "0"
+    MIDNIGHT_BACKEND: "tt"
+
+serve_profiles:
+  - name: fast
+    description: "bfloat8_b block matmul weights except fc2 (bf16), matmuls HiFi3, attention HiFi4, LayerNorm HiFi4, fp32 accumulation, bf16 matmul activations, fp32 residual stream"
+    env: {MIDNIGHT_PROFILE: fast}
+  - name: accurate
+    description: "bf16 weights, every matmul, attention and LayerNorm at HiFi4 with fp32 accumulation, bf16 matmul activations, fp32 residual stream"
+    env: {MIDNIGHT_PROFILE: accurate}
+default_profile: accurate
+
+# Run inside the finished image: no device, no weights.
+verify:
+  - "import tt_midnight.server.app as a; assert a.app"
+  - "from tt_midnight.server.app import parse_mesh_shape as p; assert p('1x1') == (1, 1)"
+  - "import numpy; assert int(numpy.__version__.split('.')[0]) < 2, numpy.__version__"
+  - "import numpy, torch, PIL, safetensors, huggingface_hub, fastapi, uvicorn, pydantic, transformers, tiffslide"
+  - "from tt_midnight.api import Midnight; assert Midnight.DEFAULT_REVISION == 'adc6b15679c981cce6f9b018bbad09d16eeeda9f'"
+  - "from tt_midnight.tt.profiles import PROFILES; assert set(PROFILES) == {'fast', 'accurate'}"
+
+card:
+  attribution: >-
+    Derived from [kaiko-ai/midnight](https://huggingface.co/kaiko-ai/midnight) (Midnight-12k) by kaiko.ai, unmodified
+    weights, MIT. See the original model card and Karasikov et al. 2025 (arXiv:2504.05186) for training and
+    evaluation details.
+  description: >-
+    Midnight-12k, a 1.14B-parameter ViT-g/14 (DINOv2 architecture, SwiGLU MLP, no register tokens) trained on
+    histology. One 224 x 224 RGB tile at 0.5 microns per pixel goes in, normalised with mean = std = 0.5. Out comes a
+    3072-value embedding, the CLS token and the mean of the 256 patch tokens after the final LayerNorm,
+    concatenated, as the upstream card recommends. A host pipeline cuts whole-slide images into such tiles (Otsu
+    tissue mask, 0.5 mpp grid).
+  intended_use: >-
+    Research on pathology tile representations: embedding tiles for retrieval, clustering, or training linear
+    probes and slide-level aggregators. Not for patient care.
+  quickstart: |
+    Send a shipped CC0 sample tile (cut from openslide-testdata CMU-1.svs) to `/predict` on the server port:
+
+    ```bash
+    curl -sLO https://huggingface.co/1c99/midnight-p150/resolve/main/code/tt_midnight/samples/cmu1_t0.png
+    printf '{"image": "%s"}' "$(base64 < cmu1_t0.png | tr -d '\n')" > req.json
+    curl -s localhost:20000/predict -H 'Content-Type: application/json' -d @req.json
+    ```
+  usage: |
+    `POST /predict` takes one tile as JSON (`image`: base64 of a PNG or JPEG file) and returns
+    `{"model", "backend", "profile", "embedding": [3072 values], "embedding_norm", "timing_ms": {...}}`. The first
+    1536 values are the CLS token, the last 1536 the patch-token mean. `GET /health` and `GET /info` report the
+    server state. `tt_midnight.api.Midnight.embed_tiles` embeds a batch of tiles in one device call, and
+    `embed_slide` tiles a whole slide on the host and embeds every tile.
+  performance: |
+    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+
+    ### Speed on a p150
+
+    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every row with its N, p90 and evidence file.
+
+    - Encoder, device trace replay, batch 1 (p50, N=50): 20.9 ms (`fast`), 23.3 ms (`accurate`)
+    - Encoder, device trace replay, batch 64 (p50, N=50): 629.1 ms (`fast`), 751.6 ms (`accurate`)
+    - Encoder throughput, device trace replay, batch 64 (batch / p50): 101.7 tiles/s (`fast`), 85.1 tiles/s (`accurate`)
+    - Python `Midnight.embed_tiles`, eager, batch 1 (p50, N=50): 21.6 ms (`fast`), 23.7 ms (`accurate`)
+    - Served `POST /predict`, client wall (p50, N=50): 25.5 ms (`fast`), 27.9 ms (`accurate`)
+  limitations: |
+    - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
+    - Research use only. Embeddings are features for research probes and aggregators, not a diagnosis.
+    - Input is one 224 x 224 RGB tile at 0.5 microns per pixel. Tiles of another size raise `ValueError`.
+    - `POST /predict` takes one tile per request. Batches run through the Python API (`embed_tiles`, `embed_slide`).
+    - No task evaluation ran on the device. Downstream accuracy is the upstream card's.
+    - One p150a host and one run day (2026-12-10) behind every device number. The ttsim simulator was not run.
+  licensing: |
+    - Weights: [kaiko-ai/midnight](https://huggingface.co/kaiko-ai/midnight) at commit `adc6b15679c981cce6f9b018bbad09d16eeeda9f`, MIT, downloaded at serve time, not redistributed here.
+    - Upstream code: none vendored; transformers 5.12.1 (Apache-2.0) is a dependency for the CPU reference.
+    - Port and serving code (`code/`): Apache-2.0; the TTNN encoder is adapted from the H-optimus-0 and RAD-DINO ports, attributed per file.
+    - tt-metal: v0.81.0-rc1 (`18b718f8cc9c9f15ecec754e28489d1dc915dd81`), Apache-2.0, unmodified.
+    - Samples: `code/tt_midnight/samples/cmu1_t{0,1,2}.png`, tiles cut from openslide-testdata CMU-1.svs, CC0-1.0.
+    - Evaluation tiles: NCT-CRC-HE CRC-VAL-HE-7K (Kather, Halama and Marx 2018, [Zenodo 10.5281/zenodo.1214456](https://doi.org/10.5281/zenodo.1214456)), [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/), used for the gate and held-out splits, not redistributed here.
+    - Media: none shipped.
+  related: |
+    - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
+    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
+    - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
+    - [1c99/medgemma-4b-p150](https://huggingface.co/1c99/medgemma-4b-p150): MedGemma 4B medical image-text model on the p150.
+    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
+    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 pathology tile encoder on the p150.
+  license:
+    id: mit
+  pipeline_tag: "image-feature-extraction"
+  base_model:
+    - "kaiko-ai/midnight"

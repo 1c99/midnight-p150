@@ -1,0 +1,31 @@
+{
+ "url": "http://127.0.0.1:20143",
+ "info": {
+  "model": "midnight-p150",
+  "backend": "tt",
+  "profile": "fast",
+  "weights": {
+   "repo": "kaiko-ai/midnight",
+   "revision": "adc6b15679c981cce6f9b018bbad09d16eeeda9f"
+  },
+  "output": {
+   "embedding": "3072 float32, [CLS | mean of the patch tokens]"
+  }
+ },
+ "predict_status": 200,
+ "timing_ms": {
+  "decode": 8.69,
+  "lock_wait": 0.0,
+  "model_call": 105.08,
+  "total": 113.95
+ },
+ "reference": {
+  "revision": "adc6b15679c981cce6f9b018bbad09d16eeeda9f",
+  "embedding_cosine": 0.9999540787778347
+ },
+ "bad_requests": {
+  "not_base64": 400,
+  "wrong_size": 400
+ },
+ "fail": []
+}

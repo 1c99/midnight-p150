@@ -1,0 +1,73 @@
+{
+ "profile": "accurate",
+ "split": "gate",
+ "n": 8,
+ "batch": 8,
+ "weights": {
+  "repo": "kaiko-ai/midnight",
+  "revision": "adc6b15679c981cce6f9b018bbad09d16eeeda9f"
+ },
+ "simulator": false,
+ "tiles": [
+  "cmu1_t0",
+  "ADI-TCGA-VRQFNAKC.tif",
+  "BACK-TCGA-SSGHMRVY.tif",
+  "DEB-TCGA-ERQIPLTL.tif",
+  "LYM-TCGA-KMWCALIS.tif",
+  "MUC-TCGA-FKGNFRTP.tif",
+  "MUS-TCGA-GCVQMQIW.tif",
+  "NORM-TCGA-NCGWMPSY.tif"
+ ],
+ "metrics": {
+  "cls_cosine": 0.9999213421328045,
+  "embedding_cosine": 0.9999201233633657,
+  "patch_cosine_mean": 0.998708101660524,
+  "batch_vs_single_embedding_cosine": 1.000000000000001
+ },
+ "cls_cosine": [
+  0.9999796,
+  0.9999693,
+  0.9999719,
+  0.9999213,
+  0.9999777,
+  0.9999387,
+  0.9999806,
+  0.9999782
+ ],
+ "embedding_cosine": [
+  0.99998,
+  0.9999644,
+  0.999971,
+  0.9999201,
+  0.9999767,
+  0.9999439,
+  0.9999796,
+  0.9999789
+ ],
+ "patch_cosine_mean": [
+  0.999854,
+  0.9987081,
+  0.9993112,
+  0.9988499,
+  0.9997193,
+  0.9998371,
+  0.9995716,
+  0.9999042
+ ],
+ "batch_vs_single_embedding_cosine": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "cls_equals_token_path": true,
+ "device_pool_vs_host_pool_of_device_tokens": 1.0,
+ "verdict": "XFAIL",
+ "fail": [
+  "gate.patch_cosine_mean = 0.998708 vs min 0.9995"
+ ]
+}

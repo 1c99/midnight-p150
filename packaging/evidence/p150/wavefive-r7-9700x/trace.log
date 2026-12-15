@@ -1,0 +1,12 @@
+..                                                                       [100%]
+==================================== PASSES ====================================
+___________ test_traced_equals_eager_and_batch8_matches_batch1[fast] ___________
+----------------------------- Captured stdout call -----------------------------
+{"profile": "fast", "dispatch": "worker", "grid": "11x10", "simulator": false, "num_command_queues": 1, "bitwise_equal": {"batch1": true, "batch8": true}, "max_abs_diff": {"batch1": 0.0, "batch8": 0.0}, "negative_control": {"traced_t1_equals_eager_t0": false, "traced_t1_equals_eager_t1": true}, "batch8_vs_batch1_cosine": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "batch8_vs_batch1_bitwise": true}
+_________ test_traced_equals_eager_and_batch8_matches_batch1[accurate] _________
+----------------------------- Captured stdout call -----------------------------
+{"profile": "accurate", "dispatch": "worker", "grid": "11x10", "simulator": false, "num_command_queues": 1, "bitwise_equal": {"batch1": true, "batch8": true}, "max_abs_diff": {"batch1": 0.0, "batch8": 0.0}, "negative_control": {"traced_t1_equals_eager_t0": false, "traced_t1_equals_eager_t1": true}, "batch8_vs_batch1_cosine": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "batch8_vs_batch1_bitwise": true}
+=========================== short test summary info ============================
+PASSED code/tt_midnight/tests/test_trace_device.py::test_traced_equals_eager_and_batch8_matches_batch1[fast]
+PASSED code/tt_midnight/tests/test_trace_device.py::test_traced_equals_eager_and_batch8_matches_batch1[accurate]
+2 passed in 7.92s
