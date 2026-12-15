@@ -1,0 +1,25 @@
+{
+ "slide": "CMU-1.svs",
+ "sha256": "00a3d54482cd707abf254fe69dccc8d06b8ff757a1663f1290c23418c480eb30",
+ "dimensions": [
+  46000,
+  32914
+ ],
+ "levels": 3,
+ "level_downsamples": [
+  1.0,
+  4.0,
+  16.0
+ ],
+ "mpp": 0.499,
+ "read_px_l0": 224,
+ "otsu_threshold": 44,
+ "grid_candidates": 29930,
+ "tissue_tiles": 5581,
+ "tissue_fraction_mean": 0.9429,
+ "host_grid_s": 0.16,
+ "host_read_tiles": 256,
+ "host_read_s": 0.27,
+ "host_tiles_per_s": 933.4,
+ "note": "host Mac wall time, tiffslide JPEG decode, not a p150 number"
+}

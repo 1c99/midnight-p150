@@ -1,0 +1,14 @@
+data/
+.venv/
+__pycache__/
+*.pyc
+.vm-site/
+*.safetensors
+*.pt
+*.bin
+*.svs
+*.tif
+*.tiff
+generated/
+/data
+jobs/

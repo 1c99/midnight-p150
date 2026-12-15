@@ -1,0 +1,28 @@
+midnight-p150
+Copyright 2026 1c99
+
+The port and serving code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+It is unofficial and is not affiliated with or endorsed by Tenstorrent, kaiko.ai or Hugging Face.
+
+Research use only. Not a medical device. Not for diagnosis or treatment.
+
+Model weights (not included in this repository)
+  kaiko-ai/midnight (Midnight-12k), commit adc6b15679c981cce6f9b018bbad09d16eeeda9f
+  https://huggingface.co/kaiko-ai/midnight
+  MIT licence, per the model card of that repository. Cite Karasikov et al. 2025, arXiv:2504.05186. The weights
+  are downloaded from that repository at run time and are not redistributed here.
+  code/tt_midnight/reference/config_adc6b156.json is the config.json of that commit, MIT.
+
+Third-party code used or followed
+  tt-metal / TTNN v0.81.0-rc1 (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified.
+  tt-metal models/experimental/depth_anything_v2/tt/model_def.py (structure of the device block), Apache-2.0.
+  Hugging Face transformers 5.12.1 (Dinov2Model, the fp32 CPU reference), Apache-2.0, a dependency.
+  The TTNN encoder is adapted from the H-optimus-0 and RAD-DINO p150 ports (Apache-2.0), attributed per file.
+
+Data
+  code/tt_midnight/samples/cmu1_t0.png, cmu1_t1.png and cmu1_t2.png are 224 x 224 tiles cut from the
+  openslide-testdata whole-slide image Aperio/CMU-1.svs (https://openslide.cs.cmu.edu/download/openslide-testdata/),
+  CC0-1.0. Sources and checksums: code/tt_midnight/samples/README.md.
+  The gate and held-out evaluation tiles are from NCT-CRC-HE CRC-VAL-HE-7K (Kather, Halama and Marx 2018,
+  doi:10.5281/zenodo.1214456), CC BY 4.0. They are not redistributed here.
+  The repository holds no patient data beyond these public, de-identified sample tiles.

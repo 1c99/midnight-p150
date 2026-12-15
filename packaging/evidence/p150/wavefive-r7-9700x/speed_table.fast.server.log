@@ -1,0 +1,64 @@
+INFO:     Started server process [218774]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:20142 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54766 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54778 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54782 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54788 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54802 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54804 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54816 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54822 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54824 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54836 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38050 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38058 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38072 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38084 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38100 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38106 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38112 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38124 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38130 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38142 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38146 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38154 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38170 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38176 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38184 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38190 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38194 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38208 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38216 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38222 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38236 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38238 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38244 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38256 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38274 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38278 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38284 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38286 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38298 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38312 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38328 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38340 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38354 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38356 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38358 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38368 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38384 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38398 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38400 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38406 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38408 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38424 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38426 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38432 - "POST /predict HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [218774]

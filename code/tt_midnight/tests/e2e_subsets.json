@@ -1,0 +1,167 @@
+{
+ "source": "1aurent/NCT-CRC-HE@97765ecb CRC_VAL_HE_7K (Kather et al., Zenodo 1214456, CC-BY-4.0)",
+ "splits": {
+  "gate": {
+   "samples": [
+    "cmu1_t0"
+   ],
+   "nct": [
+    {
+     "shard": "CRC_VAL_HE_7K-00000-of-00003-cce1097526b69125.parquet",
+     "row": 995,
+     "path": "ADI-TCGA-VRQFNAKC.tif",
+     "label": "ADI",
+     "sha256": "cae1578db4b6f63654df3bf1f97dab9c22897754ba2b6dc6d01ea4b7bef20ced"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00002-of-00003-2009e87e0c48fccf.parquet",
+     "row": 217,
+     "path": "BACK-TCGA-SSGHMRVY.tif",
+     "label": "BACK",
+     "sha256": "5792d628f67dc260cfe244c1acf9d13ccbb934eee77fb51791760a534053a06a"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00000-of-00003-cce1097526b69125.parquet",
+     "row": 143,
+     "path": "DEB-TCGA-ERQIPLTL.tif",
+     "label": "DEB",
+     "sha256": "0772352e5e00ecf659e733d5de505cae4edd44fa46b30e95d48bdd8ea0c2b2dc"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00000-of-00003-cce1097526b69125.parquet",
+     "row": 2326,
+     "path": "LYM-TCGA-KMWCALIS.tif",
+     "label": "LYM",
+     "sha256": "cf59314957f3a3c2f40df33df4695a7936b2262d23dee04db0f08e23020fa080"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00002-of-00003-2009e87e0c48fccf.parquet",
+     "row": 1635,
+     "path": "MUC-TCGA-FKGNFRTP.tif",
+     "label": "MUC",
+     "sha256": "e69042e30332301466e77896f4d4b76c127a90671175e3616225beb7780ebc0b"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00002-of-00003-2009e87e0c48fccf.parquet",
+     "row": 2167,
+     "path": "MUS-TCGA-GCVQMQIW.tif",
+     "label": "MUS",
+     "sha256": "ee50417153c34803d50eefc4c79bdfdf174eedbe8dc987953bce274aabba2c2e"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00001-of-00003-fbb5de8b1164f4ea.parquet",
+     "row": 647,
+     "path": "NORM-TCGA-NCGWMPSY.tif",
+     "label": "NORM",
+     "sha256": "00ab66e8700483b9b741c6bc45bf4fb59c231495deee7130d2ecebd6d31a291a"
+    }
+   ]
+  },
+  "heldout": {
+   "samples": [
+    "cmu1_t1",
+    "cmu1_t2"
+   ],
+   "nct": [
+    {
+     "shard": "CRC_VAL_HE_7K-00000-of-00003-cce1097526b69125.parquet",
+     "row": 1075,
+     "path": "ADI-TCGA-FRTCWIWN.tif",
+     "label": "ADI",
+     "sha256": "e41893018aaf7b46bdfbc58260caeb191a7fd18f8525f22e01be8b796947172e"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00002-of-00003-2009e87e0c48fccf.parquet",
+     "row": 509,
+     "path": "BACK-TCGA-WRGGEWGW.tif",
+     "label": "BACK",
+     "sha256": "828ed9963b9705cf1a47672d4bda6da2a37769bec31d71c1d512a963584737d8"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00000-of-00003-cce1097526b69125.parquet",
+     "row": 328,
+     "path": "DEB-TCGA-RETGMRVG.tif",
+     "label": "DEB",
+     "sha256": "06d30488ee261d907e73676f6bf185a54a104373e4efd9a6e1666db05c77a3db"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00000-of-00003-cce1097526b69125.parquet",
+     "row": 2115,
+     "path": "LYM-TCGA-QCYGTIWM.tif",
+     "label": "LYM",
+     "sha256": "30f05e2f1cfe29a1bc06ea420f6ad2b81fca901368d3f2e4bf065eea68006c64"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00002-of-00003-2009e87e0c48fccf.parquet",
+     "row": 853,
+     "path": "MUC-TCGA-NDGLEILL.tif",
+     "label": "MUC",
+     "sha256": "2c6927525d680b7a0abb07106dc18c7b5b051e92369972a9423db9349dd5e48c"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00002-of-00003-2009e87e0c48fccf.parquet",
+     "row": 2389,
+     "path": "MUS-TCGA-SAIFFMVP.tif",
+     "label": "MUS",
+     "sha256": "9881bc530957b7d04a99f181f105c8628ad77635997030396d3ee11b51d130b0"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00001-of-00003-fbb5de8b1164f4ea.parquet",
+     "row": 346,
+     "path": "NORM-TCGA-YVWSDRYY.tif",
+     "label": "NORM",
+     "sha256": "92da3c2531310e0db9ebd92c6fc3b3553dde9d474fa43f1c44626cb06c2413f5"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00000-of-00003-cce1097526b69125.parquet",
+     "row": 586,
+     "path": "STR-TCGA-MQQEVMDV.tif",
+     "label": "STR",
+     "sha256": "709eda5855e70f27bbea0ac828231fb12ca28729b3d8e7db8f039b8f814e4922"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00001-of-00003-fbb5de8b1164f4ea.parquet",
+     "row": 1756,
+     "path": "TUM-TCGA-MLMGMVTV.tif",
+     "label": "TUM",
+     "sha256": "f49e3e48d022485357399bb89bffec6f9bfbb75a56d2943045dc66b261ef6d3d"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00000-of-00003-cce1097526b69125.parquet",
+     "row": 394,
+     "path": "STR-TCGA-AGYEFFSN.tif",
+     "label": "STR",
+     "sha256": "f1fb8dcd7581fe08d9d868aa778b550ed30ecd7e5c8e7c714a27f60b923777b9"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00001-of-00003-fbb5de8b1164f4ea.parquet",
+     "row": 1171,
+     "path": "TUM-TCGA-HAEWWDPY.tif",
+     "label": "TUM",
+     "sha256": "40af6a97b7828b93527b0c50e1c1182abeaa9a0609d6a8ccd88d4183b8df8e83"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00000-of-00003-cce1097526b69125.parquet",
+     "row": 1164,
+     "path": "ADI-TCGA-QQTTKVIV.tif",
+     "label": "ADI",
+     "sha256": "084e69807152addca5c8ab4a1bd4fd6883d088b29013f228772714ca62c8955a"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00002-of-00003-2009e87e0c48fccf.parquet",
+     "row": 216,
+     "path": "BACK-TCGA-DGQFNMVK.tif",
+     "label": "BACK",
+     "sha256": "e13473759dd6ee12cda64954ba380835ccd40afbb23fac21f4e96b6f5d21c14e"
+    },
+    {
+     "shard": "CRC_VAL_HE_7K-00000-of-00003-cce1097526b69125.parquet",
+     "row": 5,
+     "path": "DEB-TCGA-QFTEVMIH.tif",
+     "label": "DEB",
+     "sha256": "cb0778d94e0bda1557fa9f303d899466e0837cf8f07d22fc8ed55749083a3b46"
+    }
+   ]
+  }
+ }
+}
