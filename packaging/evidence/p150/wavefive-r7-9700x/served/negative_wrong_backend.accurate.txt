@@ -1,1 +1,0 @@
-FAIL backend 'tt' != 'cpu'

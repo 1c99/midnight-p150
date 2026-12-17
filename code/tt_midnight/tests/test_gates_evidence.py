@@ -60,17 +60,14 @@ PINNED_AT_FREEZE: dict = {
 
 
 def loosened_gates(g: dict, profile: str) -> list[str]:
-    from tt_midnight.gates import loosened
+    from tt_midnight._vendor.tt_med_common.gates import loosened_min_gates, loosened_stage_gates
 
     f = g["frozen"][profile]
     out = []
     for was_stage, was_task in ((f["stage_gates_at_freeze"], f["task_gates_at_freeze"]),
                                 (PINNED_AT_FREEZE[profile]["stage_gates"], PINNED_AT_FREEZE[profile]["task_gates"])):
-        for stage, was in was_stage.items():
-            now = g["stage_gates"][profile][stage]
-            if loosened(now["pcc"], was["pcc"], "min") or loosened(now["nrmse"], was["nrmse"], "max"):
-                out.append(stage)
-        out += [key for key, was in was_task.items() if loosened(g["task_gates"][key], was, "min")]
+        out += loosened_stage_gates(g["stage_gates"][profile], was_stage)
+        out += loosened_min_gates(g["task_gates"], was_task)
     return out
 
 

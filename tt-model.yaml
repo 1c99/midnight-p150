@@ -23,7 +23,7 @@ source:
     - models/common/lightweightmodule.py
   extra_code:
     - root: code
-      paths: [tt_midnight]
+      paths: [tt_midnight, PYTHON.md, scripts/bench.py, scripts/container_smoke.sh]
   ubuntu: "22.04"
   python: "3.12"
 
@@ -67,7 +67,7 @@ verify:
 card:
   attribution: >-
     Derived from [kaiko-ai/midnight](https://huggingface.co/kaiko-ai/midnight) (Midnight-12k) by kaiko.ai, unmodified
-    weights, MIT. See the original model card and Karasikov et al. 2025 (arXiv:2504.05186) for training and
+    weights, MIT. See the original model card and Karasikov et al. 2025 ([arXiv:2504.05186](https://arxiv.org/abs/2504.05186)) for training and
     evaluation details.
   description: >-
     Midnight-12k, a 1.14B-parameter ViT-g/14 (DINOv2 architecture, SwiGLU MLP, no register tokens) trained on
@@ -78,6 +78,8 @@ card:
   intended_use: >-
     Research on pathology tile representations: embedding tiles for retrieval, clustering, or training linear
     probes and slide-level aggregators. Not for patient care.
+  prerequisites: |
+    - 4.5 GB of free disk for the weights download (`kaiko-ai/midnight`, `model.safetensors`)
   quickstart: |
     Send a shipped CC0 sample tile (cut from openslide-testdata CMU-1.svs) to `/predict` on the server port:
 
@@ -93,7 +95,7 @@ card:
     server state. `tt_midnight.api.Midnight.embed_tiles` embeds a batch of tiles in one device call, and
     `embed_slide` tiles a whole slide on the host and embeds every tile.
   performance: |
-    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+    Accuracy check v2 on the WAVEFIVE p150a, scored 2026-12-15: port verdict PASS; `accurate` 9 PASS, 3 NOT-GATED; `fast` 9 PASS, 3 NOT-GATED. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/midnight-p150/blob/main/docs/ACCURACY.md
 
     ### Speed on a p150
 
@@ -110,7 +112,7 @@ card:
     - Input is one 224 x 224 RGB tile at 0.5 microns per pixel. Tiles of another size raise `ValueError`.
     - `POST /predict` takes one tile per request. Batches run through the Python API (`embed_tiles`, `embed_slide`).
     - No task evaluation ran on the device. Downstream accuracy is the upstream card's.
-    - One p150a host and one run day (2026-12-10) behind every device number. The ttsim simulator was not run.
+    - One p150a host. Speed: 2026-12-10. Accuracy check v2: 2026-12-15. Bit check: 2026-12-17. The ttsim simulator was not run.
   licensing: |
     - Weights: [kaiko-ai/midnight](https://huggingface.co/kaiko-ai/midnight) at commit `adc6b15679c981cce6f9b018bbad09d16eeeda9f`, MIT, downloaded at serve time, not redistributed here.
     - Upstream code: none vendored; transformers 5.12.1 (Apache-2.0) is a dependency for the CPU reference.

@@ -31,12 +31,13 @@ pytestmark = pytest.mark.device
 ttnn = pytest.importorskip("ttnn")
 
 from tt_midnight.api import Midnight  # noqa: E402
-from tt_midnight.gates import e2e_verdict, worst  # noqa: E402
+from tt_midnight._vendor.tt_med_common.gates import e2e_verdict, worst  # noqa: E402
 from tt_midnight.host.preprocess import to_pixels  # noqa: E402
 from tt_midnight.reference.midnight import DATA, build_model  # noqa: E402
 from tt_midnight.reference.midnight import pool  # noqa: E402
 from tt_midnight.tt.device import open_p150  # noqa: E402
 from tt_midnight.tt.model import to_host  # noqa: E402
+from tt_midnight._vendor.tt_med_common.metrics import cosine  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 GATES = json.loads((HERE / "test_e2e_device.gates.json").read_text())
@@ -68,9 +69,6 @@ def split_tiles(split: str) -> tuple[list[str], list[np.ndarray]]:
     s = SUBSETS[split]
     return s["samples"] + [r["path"] for r in s["nct"]], [sample_tile(n) for n in s["samples"]] + nct_tiles(s["nct"])
 
-
-def cosine(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
-    return torch.nn.functional.cosine_similarity(a.double(), b.double(), dim=-1)
 
 
 @pytest.fixture(scope="module")

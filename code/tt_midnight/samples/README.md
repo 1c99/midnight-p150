@@ -1,7 +1,7 @@
 # Samples
 
-> **Release v0.1.** The `*.reference.json` files described here are not in this release; they ship with the
-> accuracy results in v0.2.
+> **Release v0.2.** The `*.reference.json` files described here are not in this release. Accuracy check v2
+> results are in `docs/ACCURACY.md`.
 
 
 Three 224 x 224 RGB tiles at 0.5 microns per pixel and what the fp32 CPU reference returns for each. The server smoke

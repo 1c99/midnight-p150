@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from tt_midnight.gates import e2e_verdict
+from tt_midnight._vendor.tt_med_common.gates import e2e_verdict
 from tt_midnight.stage_check import EVIDENCE
 
 HERE = Path(__file__).resolve().parent

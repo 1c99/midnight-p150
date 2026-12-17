@@ -1,0 +1,35 @@
+~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: RuntimeWarning: TT_DISPATCH_CORE_TYPE=auto: tt-metal has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp), opening the p150 with worker dispatch (11 x 10 grid); set TT_DISPATCH_CORE_TYPE=eth to force ETH
+  return next(self.gen)
+device fast sample: 0.1s
+device fast gate: 1.1s
+device fast heldout: 1.2s
+~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: RuntimeWarning: TT_DISPATCH_CORE_TYPE=auto: tt-metal has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp), opening the p150 with worker dispatch (11 x 10 grid); set TT_DISPATCH_CORE_TYPE=eth to force ETH
+  return next(self.gen)
+device accurate sample: 0.1s
+device accurate gate: 1.1s
+device accurate heldout: 1.4s
+midnight-p150: v2 verdict PASS {'PASS': 18, 'FAIL': 0, 'INCONCLUSIVE': 0, 'NO-DATA': 0, 'NOT-GATED': 6}
+  PASS         fast:sample.cls_cosine: d_device 4.71233e-05 <= 1.5 * 7.54014e-05 + 1e-05
+  PASS         fast:sample.embedding_cosine: d_device 4.5921e-05 <= 1.5 * 7.26618e-05 + 1e-05
+  PASS         fast:sample.patch_cosine_mean: d_device 0.000145896 <= 1.5 * 0.000557128 + 1e-05
+  NOT-GATED    fast:sample.batch_vs_single_embedding_cosine: not a comparison with ref_fp32
+  PASS         fast:gate.cls_cosine: d_device 0.000125151 <= 1.5 * 0.000701651 + 1e-05
+  PASS         fast:gate.embedding_cosine: d_device 0.000116948 <= 1.5 * 0.00078078 + 1e-05
+  PASS         fast:gate.patch_cosine_mean: d_device 0.00133598 <= 1.5 * 0.0106586 + 1e-05
+  NOT-GATED    fast:gate.batch_vs_single_embedding_cosine: not a comparison with ref_fp32
+  PASS         fast:heldout.cls_cosine: d_device 0.000222146 <= 1.5 * 0.00141168 + 1e-05
+  PASS         fast:heldout.embedding_cosine: d_device 0.000213765 <= 1.5 * 0.00147547 + 1e-05
+  PASS         fast:heldout.patch_cosine_mean: d_device 0.00276005 <= 1.5 * 0.00968433 + 1e-05
+  NOT-GATED    fast:heldout.batch_vs_single_embedding_cosine: not a comparison with ref_fp32
+  PASS         accurate:sample.cls_cosine: d_device 2.03523e-05 <= 1.5 * 7.54014e-05 + 1e-05
+  PASS         accurate:sample.embedding_cosine: d_device 2.0029e-05 <= 1.5 * 7.26618e-05 + 1e-05
+  PASS         accurate:sample.patch_cosine_mean: d_device 0.000145958 <= 1.5 * 0.000557128 + 1e-05
+  NOT-GATED    accurate:sample.batch_vs_single_embedding_cosine: not a comparison with ref_fp32
+  PASS         accurate:gate.cls_cosine: d_device 7.86579e-05 <= 1.5 * 0.000701651 + 1e-05
+  PASS         accurate:gate.embedding_cosine: d_device 7.98767e-05 <= 1.5 * 0.00078078 + 1e-05
+  PASS         accurate:gate.patch_cosine_mean: d_device 0.0012919 <= 1.5 * 0.0106586 + 1e-05
+  NOT-GATED    accurate:gate.batch_vs_single_embedding_cosine: not a comparison with ref_fp32
+  PASS         accurate:heldout.cls_cosine: d_device 0.000289629 <= 1.5 * 0.00141168 + 1e-05
+  PASS         accurate:heldout.embedding_cosine: d_device 0.000288482 <= 1.5 * 0.00147547 + 1e-05
+  PASS         accurate:heldout.patch_cosine_mean: d_device 0.00477315 <= 1.5 * 0.00968433 + 1e-05
+  NOT-GATED    accurate:heldout.batch_vs_single_embedding_cosine: not a comparison with ref_fp32

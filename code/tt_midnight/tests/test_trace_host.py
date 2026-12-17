@@ -1,4 +1,5 @@
-"""Trace plumbing without a device: a recording stand-in for ttnn shows what reaches open_device and the trace calls."""
+"""This port's trace binding without a device (the shared TracedEncoder has its own tests in tt-med-common): a
+recording stand-in for ttnn shows what the trace calls receive and return."""
 
 import sys
 import types
@@ -61,26 +62,6 @@ def fake_ttnn(monkeypatch):
     return f
 
 
-def test_open_p150_reserves_a_trace_region_only_when_asked(fake_ttnn, monkeypatch):
-    from tt_midnight.tt.device import open_p150
-
-    monkeypatch.delenv("TT_METAL_SIMULATOR", raising=False)
-    with open_p150():
-        pass
-    with open_p150(trace_region_size=1 << 20):
-        pass
-    opens = [c[1] for c in fake_ttnn.calls if c[0] == "open_device"]
-    assert "trace_region_size" not in opens[0]
-    assert opens[1]["trace_region_size"] == 1 << 20
-
-
-def test_traced_encoder_refuses_to_run_before_capture(fake_ttnn):
-    from tt_midnight.tt.trace import TracedEncoder
-
-    with pytest.raises(RuntimeError, match="not captured"):
-        TracedEncoder(FakeModel(), ttnn_mod=fake_ttnn).run_cols(torch.zeros(1, 261, 608))
-
-
 def test_traced_encoder_replays_new_input_and_releases_once(fake_ttnn):
     from tt_midnight.tt.trace import TracedEncoder
 
@@ -96,15 +77,6 @@ def test_traced_encoder_replays_new_input_and_releases_once(fake_ttnn):
     assert enc.input is None and enc.output is None
 
 
-def test_traced_encoder_refuses_a_different_batch(fake_ttnn):
-    from tt_midnight.tt.trace import TracedEncoder
-
-    enc = TracedEncoder(FakeModel(), ttnn_mod=fake_ttnn)
-    enc.capture(torch.zeros(2, 261, 608))
-    with pytest.raises(ValueError, match="batch"):
-        enc.run_cols(torch.zeros(3, 261, 608))
-
-
 def test_trace_input_keeps_the_im2col_precision_of_the_eager_path(fake_ttnn):
     """bf16 cannot hold every normalised 8-bit pixel (2 v / 255 - 1); the columns go up in IM2COL_DTYPE, traced and
     eager alike."""
@@ -116,22 +88,3 @@ def test_trace_input_keeps_the_im2col_precision_of_the_eager_path(fake_ttnn):
     assert IM2COL_DTYPE == "float32"
     assert enc.input["dtype"] == "f32"
     assert enc._host(torch.zeros(2, 257, 608))["dtype"] == "f32"
-
-
-class BrokenModel(FakeModel):
-    def encode_cols(self, cols):
-        raise RuntimeError("capture broke")
-
-
-def test_a_failed_capture_releases_the_trace_and_frees_its_input(fake_ttnn):
-    from tt_midnight.tt.trace import TracedEncoder
-
-    enc = TracedEncoder(BrokenModel(), ttnn_mod=fake_ttnn)
-    with pytest.raises(RuntimeError, match="capture broke"):
-        enc.capture(torch.zeros(2, 261, 608))
-    assert [c[0] for c in fake_ttnn.calls] == ["begin", "end", "release", "deallocate"]
-    assert enc.trace_id is None and enc.input is None and enc.output is None and enc.batch is None
-    with pytest.raises(RuntimeError, match="not captured"):
-        enc.run_cols(torch.zeros(2, 261, 608))
-    enc.close()
-    assert len(fake_ttnn.calls) == 4

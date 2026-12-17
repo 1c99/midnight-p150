@@ -1,9 +1,10 @@
 """Host-side (no ttnn) weight layout for the device graph, from the transformers Dinov2Model state dict of Midnight.
 
-Adapted from h-optimus-0-p150 `tt_hoptimus/tt/weights.py` (Apache-2.0; itself from rad-dino-p150). Changes for
-Midnight: no register tokens, transformers key names (separate query / key / value fused here into one qkv), the
-position embedding resampled 37 x 37 -> 16 x 16 the way transformers does it at 224 px, the SwiGLU weights_in split
-into its x1 (SiLU) and x2 (gate) halves.
+The math is `tt_med_common.vit_weights` (vendored under `tt_midnight._vendor`): patch rows for a one-matmul patch
+embed, the additive embedding table and LayerScale folded into proj and fc2 in fp32. This module maps Midnight's
+transformers key names onto it: no register tokens, CLS with its position, separate query / key / value fused into
+one qkv, the position embedding resampled 37 x 37 -> 16 x 16 the way transformers does it at 224 px, and the SwiGLU
+weights_in split into its x1 (SiLU) and x2 (gate) halves.
 """
 
 from __future__ import annotations
@@ -11,9 +12,9 @@ from __future__ import annotations
 import torch
 import torch.nn.functional as F
 
+from tt_midnight._vendor.tt_med_common import vit_weights as vw
 from tt_midnight.reference.arch import MIDNIGHT, Arch
 
-TILE = 32
 MATMUL_WEIGHTS = ("qkv_w", "proj_w", "fc1_w", "fc1g_w", "fc2_w")
 EMB = "embeddings."
 
@@ -23,41 +24,24 @@ EMB = "embeddings."
 IM2COL_DTYPE = "float32"
 
 
-def patch_k(arch: Arch) -> tuple[int, int]:
-    k = 3 * arch.patch * arch.patch
-    return k, -(-k // TILE) * TILE
-
-
 def im2col(pixels: torch.Tensor, arch: Arch = MIDNIGHT) -> torch.Tensor:
     """(B, 3, 224, 224) -> (B, 257, 608) fp32: row 0 zero (CLS), then the 14x14x3 patches in conv order."""
-    b, g, p = pixels.shape[0], arch.grid, arch.patch
-    k, kp = patch_k(arch)
-    cols = pixels.float().reshape(b, 3, g, p, g, p).permute(0, 2, 4, 1, 3, 5).reshape(b, g * g, k)
-    out = torch.zeros(b, arch.tokens, kp)
-    out[:, arch.prefix:, :k] = cols
-    return out
+    return vw.patch_columns(pixels, arch.patch, prefix=arch.prefix)
 
 
 def position_table(sd: dict, arch: Arch = MIDNIGHT) -> torch.Tensor:
     """(tokens, D) position embeddings at arch.img: transformers Dinov2Embeddings.interpolate_pos_encoding (5.12.1),
     a bicubic resample of the patch grid in fp32 with size=(grid, grid), align_corners=False; CLS unchanged."""
     pos = sd[EMB + "position_embeddings"].float()[0]
-    if arch.grid == arch.pos_grid:
-        return pos
-    patch = pos[1:].reshape(1, arch.pos_grid, arch.pos_grid, -1).permute(0, 3, 1, 2)
-    patch = F.interpolate(patch, size=(arch.grid, arch.grid), mode="bicubic", align_corners=False)
-    return torch.cat([pos[:1], patch.permute(0, 2, 3, 1).reshape(arch.grid * arch.grid, -1)])
+    return torch.cat([pos[:1], vw.resample_patch_pos(pos[1:], arch.pos_grid, arch.grid)])
 
 
 def embed_tables(sd: dict, arch: Arch = MIDNIGHT) -> tuple[torch.Tensor, torch.Tensor]:
     """Patch-embed weight (608, D) and the additive table (257, D): CLS + its position, then positions + conv bias."""
-    k, kp = patch_k(arch)
-    w = torch.zeros(kp, arch.dim)
-    w[:k] = sd[EMB + "patch_embeddings.projection.weight"].float().reshape(arch.dim, k).T
     pos = position_table(sd, arch)
-    table = torch.cat([sd[EMB + "cls_token"].float()[0] + pos[:1],
-                       pos[1:] + sd[EMB + "patch_embeddings.projection.bias"].float()])
-    return w, table
+    table = vw.embed_table(pos[1:], sd[EMB + "patch_embeddings.projection.bias"], sd[EMB + "cls_token"][0],
+                           prefix_pos=pos[:1])
+    return vw.patch_embed_weight(sd[EMB + "patch_embeddings.projection.weight"]), table
 
 
 def final_norm_tensors(sd: dict) -> tuple[torch.Tensor, torch.Tensor]:
@@ -66,29 +50,13 @@ def final_norm_tensors(sd: dict) -> tuple[torch.Tensor, torch.Tensor]:
 
 def block_tensors(sd: dict, i: int, arch: Arch = MIDNIGHT) -> dict[str, torch.Tensor]:
     """fp32 weights of block i in ttnn.linear layout (in, out), LayerScale folded into proj and fc2 before rounding."""
-    f = lambda n: sd[f"encoder.layer.{i}.{n}"].float()  # noqa: E731
+    pair = lambda n: (sd[f"encoder.layer.{i}.{n}.weight"], sd[f"encoder.layer.{i}.{n}.bias"])  # noqa: E731
     att = "attention.attention."
-    l1, l2 = f("layer_scale1.lambda1"), f("layer_scale2.lambda1")
-    fc1_w, fc1_b = f("mlp.weights_in.weight"), f("mlp.weights_in.bias")
-    h = arch.mlp_hidden
-    out = {
-        "norm1_w": f("norm1.weight"), "norm1_b": f("norm1.bias"),
-        "qkv_w": torch.cat([f(att + n + ".weight") for n in ("query", "key", "value")]).T.contiguous(),
-        "qkv_b": torch.cat([f(att + n + ".bias") for n in ("query", "key", "value")]),
-        "proj_w": (f("attention.output.dense.weight").T * l1).contiguous(),
-        "proj_b": f("attention.output.dense.bias") * l1,
-        "norm2_w": f("norm2.weight"), "norm2_b": f("norm2.bias"),
-        "fc1_w": fc1_w[:h].T.contiguous(), "fc1_b": fc1_b[:h], "fc1g_w": fc1_w[h:].T.contiguous(), "fc1g_b": fc1_b[h:],
-        "fc2_w": (f("mlp.weights_out.weight").T * l2).contiguous(), "fc2_b": f("mlp.weights_out.bias") * l2,
-    }
-    return out
-
-
-def swiglu_pairs(gate: torch.Tensor, up: torch.Tensor) -> torch.Tensor:
-    """(K, N) gate and up -> (K, 2N) with column tiles [gate_0, up_0, gate_1, up_1, ...], the weight (and bias) layout
-    of ttnn.experimental.minimal_matmul(fuse_swiglu=True), which returns silu(gate) * up."""
-    k, n = gate.shape
-    return torch.stack([gate.reshape(k, n // TILE, TILE), up.reshape(k, n // TILE, TILE)], dim=2).reshape(k, 2 * n)
+    return vw.block_tensors(norm1=pair("norm1"), qkv=vw.fuse_qkv(pair(att + "query"), pair(att + "key"),
+                                                                 pair(att + "value")),
+                            proj=pair("attention.output.dense"), ls1=sd[f"encoder.layer.{i}.layer_scale1.lambda1"],
+                            norm2=pair("norm2"), fc1=pair("mlp.weights_in"), fc2=pair("mlp.weights_out"),
+                            ls2=sd[f"encoder.layer.{i}.layer_scale2.lambda1"], swiglu_hidden=arch.mlp_hidden)
 
 
 def host_block(p: dict, x: torch.Tensor, arch: Arch = MIDNIGHT) -> torch.Tensor:

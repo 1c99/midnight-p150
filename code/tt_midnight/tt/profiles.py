@@ -26,34 +26,7 @@ every gate met (eval/sim/fast.cmu1_t0.chained.json); its 5 % weight-noise contro
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
-
-@dataclass(frozen=True)
-class Kernel:
-    fidelity: str
-    fp32_acc: bool
-    approx: bool = False
-
-
-HIFI4_FP32 = Kernel("HiFi4", True)
-HIFI3_FP32 = Kernel("HiFi3", True)
-HIFI2_FP32 = Kernel("HiFi2", True)
-
-
-@dataclass(frozen=True)
-class Profile:
-    name: str
-    weight_dtype: str
-    matmul: Kernel
-    layernorm: Kernel
-    sdpa: Kernel | None  # None = the op's own default config
-    embed_weight_dtype: str = "bfloat16"
-    weight_dtype_overrides: tuple[tuple[str, str], ...] = ()
-
-    def dtype_of(self, weight: str) -> str:
-        return dict(self.weight_dtype_overrides).get(weight, self.weight_dtype)
-
+from tt_midnight._vendor.tt_med_common.vit import HIFI3_FP32, HIFI4_FP32, Profile
 
 PROFILES: dict[str, Profile] = {
     "accurate": Profile("accurate", weight_dtype="bfloat16", matmul=HIFI4_FP32, layernorm=HIFI4_FP32, sdpa=HIFI4_FP32),
