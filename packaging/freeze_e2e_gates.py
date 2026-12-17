@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "code"))
-from tt_midnight.gates import passes  # noqa: E402  (targets_not_met entries are left as they are)
+from tt_midnight._vendor.tt_med_common.gates import passes  # noqa: E402  (targets_not_met entries are left as they are)
 
 GATES = ROOT / "code/tt_midnight/tests/test_e2e_device.gates.json"
 EVIDENCE = ROOT / "packaging/evidence/p150/e2e"

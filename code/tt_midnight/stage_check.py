@@ -18,7 +18,8 @@ from pathlib import Path
 
 import torch
 
-from tt_midnight.gates import passes
+from tt_midnight._vendor.tt_med_common.gates import passes
+from tt_midnight._vendor.tt_med_common.metrics import cosine, pcc, stage_metrics
 from tt_midnight.reference.arch import MIDNIGHT as A
 from tt_midnight.reference.arch import Arch
 
@@ -35,24 +36,6 @@ GATED = [s for s in STAGES if not s.endswith((".attn", ".mlp"))]
 def result_path(profile: str, sample: str, mode: str, out: Path | None = None) -> Path:
     out = out or RESULTS
     return out / f"{profile}.{sample}.{mode}.json"
-
-
-def pcc(a: torch.Tensor, b: torch.Tensor) -> float:
-    a, b = a.double().flatten(), b.double().flatten()
-    return float(torch.corrcoef(torch.stack([a, b]))[0, 1])
-
-
-def cosine(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
-    return torch.nn.functional.cosine_similarity(a.double(), b.double(), dim=-1)
-
-
-def stage_metrics(golden: torch.Tensor, actual: torch.Tensor) -> dict:
-    if golden.shape != actual.shape:
-        raise ValueError(f"shape {tuple(actual.shape)} != golden {tuple(golden.shape)}")
-    g, a = golden.double(), actual.double()
-    err = a - g
-    return {"pcc": pcc(g, a), "nrmse": float(err.pow(2).mean().sqrt() / g.std()), "max_abs": float(err.abs().max()),
-            "golden_absmax": float(g.abs().max())}
 
 
 def task_metrics(golden_final: torch.Tensor, final: torch.Tensor) -> dict:

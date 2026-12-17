@@ -1,1 +1,0 @@
-PASS http://127.0.0.1:20143 backend=tt profile=fast {"revision": "adc6b15679c981cce6f9b018bbad09d16eeeda9f", "embedding_cosine": 0.9999540787778347}

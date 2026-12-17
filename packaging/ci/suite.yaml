@@ -1,0 +1,24 @@
+# Device CI for tt-med ci-device and tt-med bench (tt-med docs/CI.md). Same commands as the 2026-12-10 p150a runs.
+schema: tt-med-ci/1
+port: midnight-p150
+env:
+  PYTHONPATH: "{repo}/code"
+  HF_HUB_OFFLINE: "1"
+device_suite:
+  - step: device
+    pytest: ["-q", "-m", "device", "code/tt_midnight/tests"]
+    env: {MIDNIGHT_E2E_OUT: "{out}/e2e", MIDNIGHT_TRACE_OUT: "{out}/trace.json", MIDNIGHT_EVIDENCE: "{out}"}
+    timeout_min: 30
+bench:
+  - run: fast
+    argv: ["python", "code/scripts/bench.py", "--profile", "fast", "--batches", "1", "4", "8", "16", "32", "64",
+           "--iters", "50", "--warmup", "5", "--skip-served", "--out", "{out}"]
+    metrics:
+      - {name: device_trace_b64_tiles_per_s, path: [rows, {key: device_trace, batch: 64}, tiles_per_s],
+         unit: tiles/s, better: higher, n: 50, evidence: packaging/evidence/p150/wavefive-r7-9700x/speed_table.fast.json}
+  - run: accurate
+    argv: ["python", "code/scripts/bench.py", "--profile", "accurate", "--batches", "1", "4", "8", "16", "32", "64",
+           "--iters", "50", "--warmup", "5", "--skip-served", "--out", "{out}"]
+    metrics:
+      - {name: device_trace_b64_tiles_per_s, path: [rows, {key: device_trace, batch: 64}, tiles_per_s],
+         unit: tiles/s, better: higher, n: 50, evidence: packaging/evidence/p150/wavefive-r7-9700x/speed_table.accurate.json}

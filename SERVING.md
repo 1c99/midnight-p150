@@ -1,8 +1,8 @@
 # Serving Midnight-12k (kaiko-ai/midnight) on Blackhole with tt-model-manager
 
-> **Release v0.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release; they ship with the accuracy results in v0.2. Commands below that compare with them (the smoke
-> test's reference check, the device accuracy tests) need those files.
+> **Release v0.2.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> this release; accuracy check v2 results are in `docs/ACCURACY.md`. Commands below that compare
+> with those files (the smoke test's reference check, the device accuracy tests) need them.
 
 
 This repo is the authoring source of the tt-model container package `1c99/midnight-p150` (`kind: tt-dit-server`, schema 5.1): `tt-model.yaml` is the manifest, `code/` the port, and `code/tt_midnight/server/app.py` the ASGI app uvicorn runs. Weights are a pinned pointer, never baked into the image.
@@ -12,7 +12,7 @@ This repo is the authoring source of the tt-model container package `1c99/midnig
 | tt-metal | `https://github.com/tenstorrent/tt-metal.git` @ `18b718f8cc9c9f15ecec754e28489d1dc915dd81` (v0.81.0-rc1), unmodified |
 | weights | `kaiko-ai/midnight` @ `adc6b15679c981cce6f9b018bbad09d16eeeda9f`, file `model.safetensors` (1.14B parameters, fp32, 4.5 GB), MIT, not gated |
 | app | `tt_midnight.server.app:app` (uvicorn; the ASGI lifespan loads the weights, opens the device and uploads them) |
-| device recipe | `ttnn.open_device(device_id, l1_small_size=32768)`; `TT_DISPATCH_CORE_TYPE=worker` (the default on a card: 11 x 10 grid, the pinned tt-metal has no Blackhole ETH-dispatch patch) or `eth` (`code/tt_midnight/tt/device.py`) |
+| device recipe | `ttnn.open_device(device_id, l1_small_size=32768)`; `TT_DISPATCH_CORE_TYPE` `auto` (the default on a card: worker dispatch and an 11 x 10 grid, with a warning, because the pinned tt-metal has no Blackhole ETH-dispatch patch), `worker` or `eth` (`code/tt_midnight/tt/device.py`) |
 | hardware | one Blackhole p150 (`hardware: p150`, `mesh_device: P150`, `TT_MESH_SHAPE=1x1`) |
 | backends | `MIDNIGHT_BACKEND=tt` (pinned in the manifest) or `cpu` (the fp32 transformers reference, for hosts without a device) |
 

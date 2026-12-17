@@ -18,6 +18,7 @@ Third-party code used or followed
   tt-metal models/experimental/depth_anything_v2/tt/model_def.py (structure of the device block), Apache-2.0.
   Hugging Face transformers 5.12.1 (Dinov2Model, the fp32 CPU reference), Apache-2.0, a dependency.
   The TTNN encoder is adapted from the H-optimus-0 and RAD-DINO p150 ports (Apache-2.0), attributed per file.
+  tt-med-common (code/tt_midnight/_vendor/tt_med_common), the shared code of the tt-med ports, Apache-2.0.
 
 Data
   code/tt_midnight/samples/cmu1_t0.png, cmu1_t1.png and cmu1_t2.png are 224 x 224 tiles cut from the
@@ -26,3 +27,5 @@ Data
   The gate and held-out evaluation tiles are from NCT-CRC-HE CRC-VAL-HE-7K (Kather, Halama and Marx 2018,
   doi:10.5281/zenodo.1214456), CC BY 4.0. They are not redistributed here.
   The repository holds no patient data beyond these public, de-identified sample tiles.
+
+Thanks to the Tenstorrent community bundles on the Hugging Face Hub, which the early bring-up learned from.

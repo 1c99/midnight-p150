@@ -24,6 +24,7 @@ from tt_midnight.tt.model import TtMidnight  # noqa: E402
 from tt_midnight.tt.profiles import PROFILES  # noqa: E402
 from tt_midnight.tt.trace import DEFAULT_TRACE_REGION_SIZE, TracedEncoder  # noqa: E402
 from tt_midnight.tt.weights import LazyState, im2col  # noqa: E402
+from tt_midnight._vendor.tt_med_common.metrics import cosine  # noqa: E402
 
 pytestmark = pytest.mark.device
 SAMPLES = Path(__file__).resolve().parents[1] / "samples"
@@ -36,9 +37,6 @@ def tiles8() -> torch.Tensor:
     extra = [b[::-1] for b in base] + [np.rot90(b) for b in base[:2]]
     return to_pixels([np.ascontiguousarray(t) for t in base + extra])
 
-
-def cosine(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
-    return torch.nn.functional.cosine_similarity(a.double(), b.double(), dim=-1)
 
 
 @pytest.fixture(scope="module")

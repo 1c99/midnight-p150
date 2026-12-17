@@ -1,0 +1,162 @@
+{
+ "schema": "tt-med/reference-manifest/v2",
+ "port": "midnight-p150",
+ "port_commit": "2ac18603461363454b0e5dc95f52e81c9cb11053",
+ "host": {
+  "label": "wavefive-r7-9700x",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "os": "Linux 7.0.0-44-generic",
+  "python": "3.12.12",
+  "torch": "2.11.0+cpu",
+  "numpy": "1.26.4",
+  "aten_cpu_capability": "AVX2",
+  "torch_threads": 8,
+  "interop_threads": 16,
+  "mkl": true,
+  "mkldnn": true,
+  "env": {
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "MKL_CBWR": "AVX2,STRICT",
+   "ONEDNN_MAX_CPU_ISA": "AVX2",
+   "OMP_NUM_THREADS": "8",
+   "MKL_NUM_THREADS": "8"
+  },
+  "deviations": []
+ },
+ "entries": [
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "sample",
+   "status": "ok",
+   "path": "eval/cache/v2/sample.fp32.safetensors",
+   "sha256": "10ae2bc7e7d00941db044204b2fd7023d51dc6021006c5a1c5ec979ae9ef623a",
+   "bytes": 1579096,
+   "tensor_sha256": "def4dff1e682f58046740b261fd2a0a8e939024f76c49be00604aee5c9dea080"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "gate",
+   "status": "ok",
+   "path": "eval/cache/v2/gate.fp32.safetensors",
+   "sha256": "f0d68718cb1ba4fcf762730e89a25b089c6da3af1a9f0ed001e0e00036923bc6",
+   "bytes": 12632152,
+   "tensor_sha256": "d97e94f674a0b1e11421339b292dbf88bcb3adff785b624676818a6ae5b9234b"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/heldout.fp32.safetensors",
+   "sha256": "3d77ed47ade48c1e7c4f5751bd3429b45eeb316f5ea1605f763d389e2b6ca4f8",
+   "bytes": 25264216,
+   "tensor_sha256": "9e11c8b049d4feed124d79805ee2495195b3b4a8640300f50f658a2ff7a02a56"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "sample",
+   "status": "ok",
+   "path": "eval/cache/v2/sample.bf16.safetensors",
+   "sha256": "e09ac94ecab0fd5114601dbb17a1ff9753a9209836c528e415d77835264731a5",
+   "bytes": 1579096,
+   "tensor_sha256": "50e513faa7b11f00595f6136a1e5b86efcd554770857afe127f07faf826856ef"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "gate",
+   "status": "ok",
+   "path": "eval/cache/v2/gate.bf16.safetensors",
+   "sha256": "c9da8b58e24f8dc6d1f3a26c1b65e22f45372066fc200930114d2edc448ea4d6",
+   "bytes": 12632152,
+   "tensor_sha256": "79eaf81643b5a1e62936a74f43ef1e90cbf817c3da1c4eb093bcfd3da5bfe238"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/heldout.bf16.safetensors",
+   "sha256": "78fb08605fd3230a51e21cc59ab81841181d9fc8263f0a4d26d4a4ec123cdf34",
+   "bytes": 25264216,
+   "tensor_sha256": "a130ac0797ca8b272139812a43b5c65ca0fc914eeee20de3b9735425c954b8a6"
+  }
+ ],
+ "inputs": {
+  "sample": {
+   "n": 1,
+   "tiles": [
+    "cmu1_t0"
+   ],
+   "sha256": [
+    "0d11a5ba5cb6d9480983ce86024bd3def68018ee2b79b15aa45a5c9d2fe258c1"
+   ]
+  },
+  "gate": {
+   "n": 8,
+   "tiles": [
+    "cmu1_t0",
+    "ADI-TCGA-VRQFNAKC.tif",
+    "BACK-TCGA-SSGHMRVY.tif",
+    "DEB-TCGA-ERQIPLTL.tif",
+    "LYM-TCGA-KMWCALIS.tif",
+    "MUC-TCGA-FKGNFRTP.tif",
+    "MUS-TCGA-GCVQMQIW.tif",
+    "NORM-TCGA-NCGWMPSY.tif"
+   ],
+   "sha256": [
+    "0d11a5ba5cb6d9480983ce86024bd3def68018ee2b79b15aa45a5c9d2fe258c1",
+    "71538a109b9bb95dab66a0ecf3970ba712e2b3ab383d933edea98e12def02fec",
+    "fd86512cc1e354299419975c29a0e4ab6c47251ceb2d2d12dfafa397ed037b9d",
+    "c34bde02131bf1b2d747bed3b80322e22c234419b780b6c714134f846d647312",
+    "ce1b575987e01fab5796aaba0d64d07f5fae0776eaf87d9847277d9a67ab161e",
+    "dc9f6c80c043e3f99e94297a22cccb4b36320d8a4fce01214ca1e2d57cdd1aea",
+    "4e848ad0992dc0c442d34841d6a129d49e4523a05fedb5415ba11289eb953176",
+    "ff2b6e431debd570a112f2319d935545a7ab0268a9e253fd583fa507908ebb34"
+   ]
+  },
+  "heldout": {
+   "n": 16,
+   "tiles": [
+    "cmu1_t1",
+    "cmu1_t2",
+    "ADI-TCGA-FRTCWIWN.tif",
+    "BACK-TCGA-WRGGEWGW.tif",
+    "DEB-TCGA-RETGMRVG.tif",
+    "LYM-TCGA-QCYGTIWM.tif",
+    "MUC-TCGA-NDGLEILL.tif",
+    "MUS-TCGA-SAIFFMVP.tif",
+    "NORM-TCGA-YVWSDRYY.tif",
+    "STR-TCGA-MQQEVMDV.tif",
+    "TUM-TCGA-MLMGMVTV.tif",
+    "STR-TCGA-AGYEFFSN.tif",
+    "TUM-TCGA-HAEWWDPY.tif",
+    "ADI-TCGA-QQTTKVIV.tif",
+    "BACK-TCGA-DGQFNMVK.tif",
+    "DEB-TCGA-QFTEVMIH.tif"
+   ],
+   "sha256": [
+    "5985670becf4783b1b9f2bf9a33aec16d859a1695cf8901218f065bb5dc48345",
+    "445f91bdd4b339f75feb139f360846df9ae5f315ae19a4d7f8af30e619bcced2",
+    "6956dbd850c7f275784e7fa0241c16288e778c96cf0ba7e6a9018c5283a808a7",
+    "addb048ecad8bebda36f5b0cf9bed089b8a579e68d6cfd9156cfe92afe4b9580",
+    "657c7db4de9f48a339fac80261ae373080029e383d87bd987e3dbc62bd6306fe",
+    "8a75234c5f4d701468165df4b700657aa839c9bf455ff0249cba3bf517dc09c5",
+    "aac4d7bbddbc4b79c29936f01ed9ae5cbbde7c3951b7b729fd875ff778f2f79b",
+    "1d7706600fd45d0381c0935ea8b48a0a8b42bcfc1b0430699d9bed2fe6a1408e",
+    "7a913567df2ec88170e6b5c486478e85baaea97e84f68d7d7e6cd9bc2c1c4aab",
+    "e51a2a951faf6903032e74b89a014ba8b8385c1baf526f36cc2aea222d893d2d",
+    "ed693b299dc0128de52b6db535b92e064aa32d49c3aa2e5a7eadbc9ce157b9af",
+    "5dec8b68224cc45daa16839f565d29eab697caed4e4597bc55527e5dc2f91137",
+    "f06a077ab9113d3e3b984cc6a4ba9f4408a51849afab53b352424b69d4c12170",
+    "8beb27f9792b0e8af33ad2925048f8829498ee1ff2f306272761b8d57ea14f41",
+    "1a928bf0a3b067ddd07964c003171fc17cb54cb2d6a7a107349ffd4af983e615",
+    "96c032f1d985a922d8004593f9ed00bf73bc9e0da71a84fec3e20362eccb9d58"
+   ]
+  }
+ },
+ "created": "2026-12-15T14:45:31+09:00"
+}

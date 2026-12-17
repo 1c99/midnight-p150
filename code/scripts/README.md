@@ -16,4 +16,5 @@
 | `container_smoke.sh` | serves one serve profile of the built package, runs `server/smoke_test.py --expect-backend tt` against it, always stops the container it served with `tt-model stop`, refuses to start over an existing container of the same name | yes |
 | `tile_slide.py` | runs the host slide pipeline on one WSI | no |
 
-`source.extra_code` ships `tt_midnight` only; these scripts stay in the repository.
+`source.extra_code` ships `bench.py` and `container_smoke.sh` beside `tt_midnight`, because `SERVING.md` and
+`PYTHON.md` run them; the other scripts stay in the repository.

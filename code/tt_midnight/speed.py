@@ -14,7 +14,8 @@ import subprocess
 import sys
 import time
 
-import numpy as np
+
+from tt_midnight._vendor.tt_med_common.bench import port_in_use, summarize, time_ms, trace_replay_ms  # noqa: F401
 
 SCHEMA = "midnight-p150/speed-table/1"
 ROWS = {
@@ -26,34 +27,6 @@ ROWS = {
 PRIVATE_PORT = 20102
 SHARED_PORT = 20000
 READY_POLL_S = 5.0
-
-
-def summarize(ms: list[float]) -> dict:
-    if not ms:
-        raise ValueError("no samples")
-    a = np.asarray(ms, dtype=float)
-    r = lambda v: round(float(v), 3)  # noqa: E731
-    return {"n": len(a), "p50_ms": r(np.percentile(a, 50)), "p90_ms": r(np.percentile(a, 90)), "min_ms": r(a.min()),
-            "max_ms": r(a.max()), "mean_ms": r(a.mean())}
-
-
-def time_ms(fn, n: int, warmup: int, clock=time.perf_counter) -> list[float]:
-    out = []
-    for i in range(warmup + n):
-        t0 = clock()
-        fn()
-        if i >= warmup:
-            out.append((clock() - t0) * 1e3)
-    return out
-
-
-def trace_replay_ms(ttnn, device, trace_id, n: int, warmup: int, cq_id: int = 0) -> list[float]:
-    """Device-only time of one replay: non-blocking execute_trace, then wait for the device. No H2D, no readback."""
-    def once():
-        ttnn.execute_trace(device, trace_id, cq_id=cq_id, blocking=False)
-        ttnn.synchronize_device(device)
-
-    return time_ms(once, n, warmup)
 
 
 def row(key: str, ms: list[float], *, batch: int, warmup: int, simulator: bool, **extra) -> dict:
@@ -101,13 +74,10 @@ def served(port: int, env: dict, wait_s: float = 1800.0, log=None):
     """uvicorn serving tt_midnight.server.app on 127.0.0.1:port; yields the base URL and always stops the server."""
     if port == SHARED_PORT:
         raise ValueError(f"port {SHARED_PORT} is the shared serving port; use a private one such as {PRIVATE_PORT}")
-    import socket
-
     from tt_midnight.server.client import get
 
-    with socket.socket() as s:  # a server already on the port would answer /health in place of the child
-        if s.connect_ex(("127.0.0.1", port)) == 0:
-            raise RuntimeError(f"port {port} is in use: another server would answer the benchmark")
+    if port_in_use(port):
+        raise RuntimeError(f"port {port} is in use: another server would answer the benchmark")
     base = f"http://127.0.0.1:{port}"
     cmd = [sys.executable, "-m", "uvicorn", "--host", "127.0.0.1", "--port", str(port), "--lifespan", "on",
            "tt_midnight.server.app:app"]

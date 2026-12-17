@@ -1,0 +1,9 @@
+{
+ "prereg": "tt-med docs/GATES_V2_PREREG.md section 3: a metric that is not a comparison with ref_fp32 is not a v2 gate",
+ "metrics": {
+  "batch_vs_single_embedding_cosine": {
+   "type": "out_of_envelope",
+   "reason": "compares the device's batched embedding with the device's per-tile embedding (batch against single run), not an output with ref_fp32; reported, not a v2 gate"
+  }
+ }
+}

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tt-midnight"
-version = "0.1.0"
+version = "0.2.0"
 description = "Midnight-12k (kaiko-ai, ViT-g/14 pathology tile encoder) on a Tenstorrent Blackhole p150, with an fp32 CPU reference and a host slide pipeline"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
@@ -20,7 +20,7 @@ where = ["code"]
 include = ["tt_midnight*"]
 
 [tool.setuptools.package-data]
-tt_midnight = ["samples/*", "tests/*.json", "tests/goldens/manifest.json"]
+tt_midnight = ["_vendor/*.json", "_vendor/tt_med_common/kernels/*.cpp", "samples/*", "tests/*.json", "tests/goldens/manifest.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["code/tt_midnight/tests"]
