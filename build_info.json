@@ -1,7 +1,7 @@
 {
  "schema": "tt-medical-build-info/1",
  "bundle": "midnight-p150",
- "recorded_at": "2026-12-17T05:16:42Z",
+ "recorded_at": "2026-12-18T05:56:44Z",
  "image": null,
  "image_status": "not built: tt-model package --container needs amd64 Docker; not run",
  "code_sha256": "31dd2b2fd7a71be51ab64d8d70794fab5b24eef8f2671ab95c1bab450988f627",

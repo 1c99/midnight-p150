@@ -6,6 +6,25 @@ All notable changes to midnight-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-20
+
+### Changed
+
+- `tt-model.yaml` pins `torch==2.11.0` (CPU wheel) in `runtime.packages` and checks it in `verify`, as the WAVEFIVE
+  reference environment and tt-metal `18b718f8` do.
+- CI installs `torch==2.11.0` and `torchvision==0.26.0` (CPU wheels), the versions of the WAVEFIVE reference
+  environment and tt-metal `18b718f8`, instead of the newest wheels.
+
+### Fixed
+
+- Model card `related`: it links every other 1c99 package published on the Hugging Face Hub (`gr00t-h-p150`,
+  `cosmos-h-dreams-p150`, `nnunet-resenc-p150`, `rad-dino-p150`, `totalsegmentator-p150` and
+  `fast-foundationstereo-p150`) and no unpublished one.
+- Model card, speed section: it named `packaging/evidence/p150/wavefive-r7-9700x/` and `docs/PERFORMANCE.md` as plain
+  paths, which the Hugging Face package does not ship. Both are now GitHub URLs.
+- `LICENSES.md`: the copy of the upstream model card (`refs/upstream/hf_README_adc6b156.md`) is in the development
+  repository only; it was listed as shipped.
+
 ## [0.2.1] - 2026-12-17
 
 ### Removed
