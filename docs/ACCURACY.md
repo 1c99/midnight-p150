@@ -88,6 +88,11 @@ The reference tensors themselves are not shipped; the manifest records the sha25
 
 The run needs this port installed in the tt-metal Python environment and a p150a. The CPU settings below are the pre-registered ones; `results.json` records them under `host.env`. The references ran with torch `2.11.0+cpu`.
 
+`refs` also needs the weights and the NCT-CRC-HE tiles of the `gate` and `heldout` splits. Before it, from the repository
+root, install the `eval` extra (`pip install -e ".[eval]"`) and run `bash code/scripts/fetch_samples.sh` (942 MB).
+`refs` stops with `not the canonical environment` unless the variables below are set, torch reports AVX2 and 8 threads,
+and the torch version is `2.11.0+cpu`.
+
 ```bash
 export ATEN_CPU_CAPABILITY=avx2 MKL_CBWR=AVX2,STRICT ONEDNN_MAX_CPU_ISA=AVX2 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8
 python code/scripts/cleanroom_v2.py refs     # fp32 and bf16 CPU references and their manifest

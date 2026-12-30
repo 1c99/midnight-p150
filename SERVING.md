@@ -20,8 +20,14 @@ This repo is the authoring source of the tt-model container package `1c99/midnig
 
 ### 1.1 Any machine, `cpu` backend
 
+The smoke test reads `code/tt_midnight/samples/cmu1_t0.reference.json`, which this release does not ship. Without it the
+test stops with `FileNotFoundError` after `/predict`, before the malformed-request checks. `code/scripts/make_sample_refs.py` (in the GitHub repository) writes
+the file with the fp32 CPU reference (it needs the weights and downloads them if they are not there). Sections 1.2 and 2
+run the same smoke test, so they need the file too.
+
 ```bash
 pip install -e ".[server,test]"
+python code/scripts/make_sample_refs.py
 MIDNIGHT_BACKEND=cpu python -m uvicorn --host 127.0.0.1 --port 20102 --lifespan on tt_midnight.server.app:app &
 S=$!
 python code/tt_midnight/server/smoke_test.py --url http://127.0.0.1:20102 --wait 600 --expect-backend cpu
@@ -33,14 +39,18 @@ R=$?; kill -TERM $S; wait $S; echo exit=$R
 ```bash
 pip install -e ".[server,test,eval]"       # into a tt-metal python_env at the pin
 export MIDNIGHT_DATA=<dir with weights/midnight/model.safetensors, goldens/ and nct/data>
-python -m pytest -q -m device code/tt_midnight/tests
+python code/scripts/make_sample_refs.py    # once; the smoke test below reads its output
+python -m pytest -q -m device code/tt_midnight/tests    # the trace tests run; the v1 accuracy tests are skipped
 MIDNIGHT_BACKEND=tt MIDNIGHT_PROFILE=accurate \
   python -m uvicorn --host 127.0.0.1 --port 20102 --lifespan on tt_midnight.server.app:app &
+S=$!
 python code/tt_midnight/server/smoke_test.py --url http://127.0.0.1:20102 --wait 1800 --expect-backend tt --profile accurate
+R=$?; kill -TERM $S; wait $S; echo exit=$R    # bench.py needs the p150 and port 20102, so stop the server first
 python code/scripts/bench.py --profile fast --batches 1 4 8 16 32 64 --out speed_table.fast.json
+python code/scripts/bench.py --profile accurate --batches 1 4 8 16 32 64 --out speed_table.accurate.json
 ```
 
-Fast dispatch is required for the trace rows of `bench.py` (leave `TT_METAL_SLOW_DISPATCH_MODE` unset). A process that has opened the p150 holds it until it exits, so start a server in its own process, never from one that has opened the device. The card's speed rows and the device-test results come from these commands on a p150a (`packaging/evidence/p150/wavefive-r7-9700x/`).
+Fast dispatch is required for the trace rows of `bench.py` (leave `TT_METAL_SLOW_DISPATCH_MODE` unset). A process that has opened the p150 holds it until it exits, so start a server in its own process, never from one that has opened the device. The card's speed rows come from these commands on a p150a (`packaging/evidence/p150/wavefive-r7-9700x/`); the device-test logs are not part of this release.
 
 ### 1.3 Batching
 
@@ -55,7 +65,10 @@ tt-model package --container tt-model.yaml --out <out>
 bash code/scripts/container_smoke.sh <out>/midnight-p150 20000 --profile accurate
 ```
 
-The container image has not been built: `build_info.json` records `image: null`.
+The `build_info.json` in the GitHub repository was written before the container image was built, so it records
+`image: null`. The published Hugging Face package `1c99/midnight-p150` holds an image built on 2026-12-20 from release
+0.2.2's `code/`; release 0.2.3 adds only `__version__` to `tt_midnight` and a note in `code/scripts/README.md`. The `build_info.json` of that package records the
+image.
 
 ## 3. Endpoints
 

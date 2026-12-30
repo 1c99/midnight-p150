@@ -6,6 +6,27 @@ All notable changes to midnight-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-31
+
+### Fixed
+
+- `SERVING.md`: the smoke test needs `cmu1_t0.reference.json`, which is not shipped and which
+  `code/scripts/make_sample_refs.py` writes. It said the container image had not been built; the Hugging Face package
+  holds one. The host example stops the server before it runs `bench.py`, benchmarks both profiles, and no longer says
+  that the device-test results are shipped.
+- `CONTRIBUTING.md`, `SECURITY.md`: the CPU backend is named `cpu`, not `cpu_fp32`.
+- `docs/ACCURACY.md`: what `cleanroom_v2.py refs` needs before it runs.
+- `code/scripts/README.md`: which scripts do not run on this release, what `speed_table.py` does, and the accuracy check
+  v2 scripts.
+- `requirements.lock`: a header says that it is not the measured environment.
+
+### Changed
+
+- `tt_midnight.__version__` now exists and equals the release tag. Nothing else under `code/` changed except
+  `code/scripts/README.md`.
+
+### Also in this release (on main, not released before)
+
 - docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section 4(d)).
 - Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
 

@@ -36,7 +36,7 @@ tt-metal at the pinned commit; run them if you change device code, and say in th
   result to report, not a bound to move.
 - **Every number needs its evidence.** A speed or accuracy number in the README or a doc must come from a committed
   log or JSON file. Say which host and date it was measured on.
-- **Keep the fp32 reference honest.** The `cpu_fp32` backend is the reference every gate compares against. Change
+- **Keep the fp32 reference honest.** The `cpu` backend (fp32) is the reference every gate compares against. Change
   it only to fix a bug, with a test that shows the bug.
 
 ## Pull requests
